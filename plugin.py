@@ -17,12 +17,8 @@ class Plugin:
         self.plugin_dir = os.path.dirname(__file__)
         self.actions = []
         self.menu = PLUGIN_NAME
-
         toolbar = self.iface.addToolBar(PLUGIN_NAME)
-
-        if toolbar is None:
-            raise RuntimeError("Failed to create toolbar")
-
+        assert toolbar is not None
         self.toolbar = toolbar
         assert toolbar is not None
         self.toolbar = toolbar
@@ -74,3 +70,5 @@ class Plugin:
     def show_dialog(self):
         self.dialog = Dialog(self.iface)
         self.dialog.show()
+
+        # AAs

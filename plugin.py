@@ -19,6 +19,11 @@ class Plugin:
         self.menu = PLUGIN_NAME
 
         toolbar = self.iface.addToolBar(PLUGIN_NAME)
+
+        if toolbar is None:
+            raise RuntimeError("Failed to create toolbar")
+
+        self.toolbar = toolbar
         assert toolbar is not None
         self.toolbar = toolbar
         self.toolbar.setObjectName(PLUGIN_NAME)
@@ -69,5 +74,3 @@ class Plugin:
     def show_dialog(self):
         self.dialog = Dialog(self.iface)
         self.dialog.show()
-
-# aaaaS

@@ -43,14 +43,14 @@ class Dialog(QDialog):
             self.extentGroupBox.setOutputExtentFromCurrent()
         layout.addWidget(self.extentGroupBox)
 
-        layout.addWidget(QLabel("Countries within the extent:"))
+        layout.addWidget(QLabel(i18n.tr("Specify the target extent:")))
         self.resultList = QListWidget()
         layout.addWidget(self.resultList)
 
         button_layout = QHBoxLayout()
         layout.addLayout(button_layout)
 
-        self.pushButton_run = QPushButton("Check countries")
+        self.pushButton_run = QPushButton(i18n.tr("Check countries"))
         button_layout.addWidget(self.pushButton_run)
 
         self.pushButton_close = QPushButton("Close")

@@ -1,10 +1,12 @@
 import os
 
+from qgis.core import QgsApplication
 from qgis.gui import QgisInterface
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
+from . import i18n
 from .ui.dialog import Dialog
 
 PLUGIN_NAME = "Countries Checker"
@@ -15,6 +17,7 @@ class Plugin:
         self.iface = iface
         self.win = self.iface.mainWindow()
         self.plugin_dir = os.path.dirname(__file__)
+        self.init_translation()
         self.actions = []
         self.menu = PLUGIN_NAME
 
@@ -23,6 +26,10 @@ class Plugin:
         self.toolbar = toolbar
         self.toolbar.setObjectName(PLUGIN_NAME)
         self.toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+
+    def init_translation(self):
+        """Load translations for the current QGIS locale."""
+        i18n.load(QgsApplication.instance().locale())
 
     def add_action(
         self,

@@ -12,6 +12,7 @@ from qgis.PyQt.QtWidgets import (
     QWidget,
 )
 
+from .. import i18n   # adapt the relative path
 from ..countries import countries_in_extent
 
 
